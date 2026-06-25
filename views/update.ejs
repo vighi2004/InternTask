@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Product</title>
+
+    <link rel="stylesheet" href="/update.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Update Product</h2>
+
+    <form action="/update/<%= product._id %>" method="POST">
+
+        <label>Name</label>
+
+        <input
+            type="text"
+            name="name"
+            value="<%= product.name %>"
+            required
+        >
+
+        <label>Category</label>
+
+        <select name="category">
+
+            <option value="Electronics" <%= product.category=="Electronics"?"selected":"" %>>Electronics</option>
+
+            <option value="Books" <%= product.category=="Books"?"selected":"" %>>Books</option>
+
+            <option value="Fashion" <%= product.category=="Fashion"?"selected":"" %>>Fashion</option>
+
+            <option value="Sports" <%= product.category=="Sports"?"selected":"" %>>Sports</option>
+
+            <option value="Furniture" <%= product.category=="Furniture"?"selected":"" %>>Furniture</option>
+
+            <option value="Beauty" <%= product.category=="Beauty"?"selected":"" %>>Beauty</option>
+
+            <option value="Grocery" <%= product.category=="Grocery"?"selected":"" %>>Grocery</option>
+
+            <option value="Toys" <%= product.category=="Toys"?"selected":"" %>>Toys</option>
+
+        </select>
+
+        <label>Price</label>
+
+        <input
+            type="number"
+            name="price"
+            value="<%= product.price %>"
+            required
+        >
+
+        <button type="submit">Update Product</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
